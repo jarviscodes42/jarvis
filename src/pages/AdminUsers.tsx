@@ -14,13 +14,18 @@ const initialUsers = [
   { name: "Dr. Khan", role: "Faculty", dept: "CSE", id: "F1045" },
   { name: "Jarvis", role: "Admin", dept: "—", id: "A001" },
   { name: "Ishita R.", role: "Student", dept: "CSE", id: "CS2215" },
-]);
+];
 
 const roleIcon = { Student: GraduationCap, Faculty: BookUser, Admin: Shield } as const;
 
 export default function AdminUsers() {
+  const [users, setUsers] = useState(initialUsers);
   const [q, setQ] = useState("");
-  const filtered = users.filter((u) => u.name.toLowerCase().includes(q.toLowerCase()) || u.id.toLowerCase().includes(q.toLowerCase()));
+  
+  const filtered = users.filter((u) => 
+    u.name.toLowerCase().includes(q.toLowerCase()) || 
+    u.id.toLowerCase().includes(q.toLowerCase())
+  );
 
   const handleDelete = (id: string) => {
     setUsers(prev => prev.filter(u => u.id !== id));
@@ -104,7 +109,7 @@ export default function AdminUsers() {
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             className="gap-2 cursor-pointer text-destructive focus:text-destructive"
-                            onClick={() => handleDelete(u.name)}
+                            onClick={() => handleDelete(u.id)}
                           >
                             <Trash2 className="h-3.5 w-3.5" /> Remove User
                           </DropdownMenuItem>
